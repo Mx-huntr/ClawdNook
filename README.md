@@ -1,12 +1,21 @@
 # ClawdNook
 
-<img src="Logo.png" width="140" alt="ClawdNook logo">
+<p>
+  <img src="Logo.png" width="140" alt="ClawdNook logo">
+  <img src="Screenshots/parachute.png" height="140" alt="Clawd with his parachute">
+</p>
 
 Clawd living on your Mac desktop. He walks on the Dock, changes outfits and comes down with a parachute
 (click on it while he's flying).
 
 You can drag him around, click him, or right-click for the menu. Open the app again to get the settings:
 outfits, size, speed, app logo, light/dark theme.
+
+<p>
+  <img src="Screenshots/styles.png" width="250" alt="Outfits">
+  <img src="Screenshots/logos.png" width="250" alt="App logos">
+  <img src="Screenshots/settings.png" width="250" alt="Settings">
+</p>
 
 ## Install
 
