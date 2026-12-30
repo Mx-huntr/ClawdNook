@@ -2,7 +2,12 @@
 
 # ClawdNook
 
-<img src="Logo.png" width="140" alt="ClawdNook logo">
+<p>
+  <img src="Logo.png" width="140" alt="ClawdNook logo">
+  <img src="Screenshots/logo-nook.png" width="140" alt="Nook logo">
+  <img src="Screenshots/logo-parachute.png" width="140" alt="Parachute logo">
+  <img src="Screenshots/logo-peekaboo.png" width="140" alt="Peekaboo logo">
+</p>
 
 Clawd living on your Mac desktop. He walks on the Dock, changes outfits and comes down with a parachute
 (click on it while he's flying).
