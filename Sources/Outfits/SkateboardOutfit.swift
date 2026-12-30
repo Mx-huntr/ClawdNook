@@ -12,7 +12,6 @@ extension Outfit {
 }
 
 private enum SkateboardDrawing {
-    /// Height of the deck: Clawd's feet rest on it.
     private static let deckHeight = 6.0
     private static let boardCenterX = 44.0
 
@@ -33,11 +32,8 @@ private enum SkateboardDrawing {
         canvas.rect(x + 13, top - 1, 10, 1, Palette.white)
     }
 
-    // MARK: Riding
-
     private enum Figure { case push, cruise, ollie }
 
-    /// Changes figure every 1.6 seconds while he rolls across the screen.
     static func ride(_ activity: Activity) {
         let figureDuration = 1.6
         let figures: [Figure] = [.push, .cruise, .push, .ollie]
@@ -51,7 +47,6 @@ private enum SkateboardDrawing {
         }
     }
 
-    /// The back leg pushes twice on the ground.
     private static func drawPush(_ activity: Activity, moment: Double) {
         let push = max(0, sin(moment * 2 * .pi / 0.8))
         var pose = ridingPose()
@@ -76,7 +71,6 @@ private enum SkateboardDrawing {
         drawSpeedLines(activity.canvas, time: activity.time)
     }
 
-    /// Jumps with the board under his feet: nose up first, then level again.
     private static func drawOllie(_ activity: Activity, amount: Double) {
         let height = arc(amount) * 18
         let isInTheAir = height > 0.5
@@ -90,7 +84,6 @@ private enum SkateboardDrawing {
         _ = activity.drawBody(pose)
     }
 
-    /// Crossing an edge of the Dock: the window follows the jump, so the board just stays under him.
     static func hop(_ activity: Activity) {
         var pose = ridingPose()
         pose.eyes = .happy
@@ -108,9 +101,6 @@ private enum SkateboardDrawing {
         return pose
     }
 
-    // MARK: Stopping
-
-    /// Brakes on the tail, then does a kickflip every 3 seconds.
     static func brakeAndKickflip(_ activity: Activity) {
         let brakeDuration = 0.5
         guard activity.time > brakeDuration else {
@@ -154,9 +144,6 @@ private enum SkateboardDrawing {
         _ = activity.drawBody(pose)
     }
 
-    // MARK: Board
-
-    /// `tilt` raises the nose by that many pixels and lowers the tail.
     private static func drawBoard(_ canvas: PixelCanvas, lift: Double, tilt: Double = 0, time: Double) {
         let grip: UInt32 = 0x3A3A44
         let wood: UInt32 = 0xE0A45C
@@ -184,7 +171,6 @@ private enum SkateboardDrawing {
         canvas.rect(x + 1 + Double(spot), bottom - 2, 1, 1, Palette.white)
     }
 
-    /// Turns once around its length: top, side, bottom, side.
     private static func drawSpinningBoard(_ canvas: PixelCanvas, lift: Double, turn: Double) {
         let y = PixelCanvas.ground - deckHeight - lift
         let left = boardCenterX - 21

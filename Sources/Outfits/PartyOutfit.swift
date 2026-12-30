@@ -35,7 +35,6 @@ private enum PartyDrawing {
         drawSparkler(activity.canvas, hand: body.rightHand, time: time)
     }
 
-    /// Each launcher sends a rocket every 2.2 seconds, at a new place and in a new color.
     private static func drawFirework(_ canvas: PixelCanvas, launcher: Int, time: Double) {
         let clock = time / 2.2 + Double(launcher) / 2
         let shot = Int(clock)

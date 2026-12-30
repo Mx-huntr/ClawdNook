@@ -1,4 +1,3 @@
-/// Logos where Clawd is out having fun.
 extension AppLogo {
     static let parachute = AppLogo(id: "parachute", name: "Parachute", x: 2, y: 0, side: 84) { canvas in
         canvas.bands(from: 0, [(50, 0x8FD0F0), (18, 0xA9DDF5), (16, 0xC6EAFA)])

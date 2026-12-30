@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Size, animation and app options.
 struct GeneralTab: View {
     @ObservedObject var settings: PetSettings
     @ObservedObject var loginItem: LoginItem

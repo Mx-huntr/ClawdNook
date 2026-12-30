@@ -1,9 +1,6 @@
 import Foundation
 
-/// Logos where Clawd has found a cozy place.
 extension AppLogo {
-    // MARK: Nook
-
     static let nook = AppLogo(id: "nook", name: "Nook", x: 17, y: 30, side: 54) { canvas in
         let floor = 74.0
         // Wall, with a few bricks showing through the plaster
@@ -28,7 +25,6 @@ extension AppLogo {
         canvas.clawd(feet: floor)
     }
 
-    /// The back of the nook gets darker away from the lamp.
     private static func lampLight(_ x: Double, _ y: Double) -> UInt32 {
         switch hypot(x - 44, y - 42) {
         case ..<8: return 0xB8713A
@@ -37,8 +33,6 @@ extension AppLogo {
         default: return 0x472822
         }
     }
-
-    // MARK: Tree
 
     static let tree = AppLogo(id: "tree", name: "Tree", x: 10, y: 14, side: 68) { canvas in
         let bark: UInt32 = 0x8A5A3A
@@ -67,8 +61,6 @@ extension AppLogo {
         }
     }
 
-    // MARK: House
-
     static let house = AppLogo(id: "house", name: "House", x: 12, y: 18, side: 64) { canvas in
         canvas.fill(0xA9DDF5)
         canvas.cloud(13, 24)
@@ -91,8 +83,6 @@ extension AppLogo {
         canvas.clawd(feet: 76)
     }
 
-    // MARK: Camping
-
     static let camping = AppLogo(id: "camping", name: "Camping", x: 8, y: 12, side: 72) { canvas in
         canvas.bands(from: 0, [(30, 0x1E2A52), (16, 0x2C3E6E), (28, 0x3E5688), (12, 0x2F5D46)])
         canvas.stars([(14, 24), (24, 17), (66, 20), (74, 33), (58, 27), (16, 40)])
@@ -110,8 +100,6 @@ extension AppLogo {
         canvas.clawd(feet: 74)
         canvas.rect(0, 74, 88, 1, 0x4A8562)
     }
-
-    // MARK: Box
 
     static let box = AppLogo(id: "box", name: "Box", x: 15, y: 25, side: 58) { canvas in
         canvas.fill(0xFFD166)
@@ -131,8 +119,6 @@ extension AppLogo {
         canvas.rows(0, 54, [(16, 9), (15, 9), (14, 9), (13, 9)], 0xDDA268)
         canvas.rows(0, 54, [(63, 9), (64, 9), (65, 9), (66, 9)], 0xDDA268)
     }
-
-    // MARK: Coffee
 
     static let coffee = AppLogo(id: "coffee", name: "Coffee", x: 14, y: 22, side: 62) { canvas in
         canvas.fill(0x5B3A2E)
@@ -168,8 +154,6 @@ extension AppLogo {
         canvas.rect(23, 57, 41, 1, Palette.white)
         canvas.rect(26, 64, 38, 3, 0x57AFA8)
     }
-
-    // MARK: Good night
 
     static let goodNight = AppLogo(id: "goodNight", name: "Good Night", x: 8, y: 9, side: 72) { canvas in
         let night: UInt32 = 0x141B3A

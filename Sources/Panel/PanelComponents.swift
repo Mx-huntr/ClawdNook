@@ -1,9 +1,7 @@
 import SwiftUI
 
-/// A titled card that groups related settings.
 struct SettingsCard<Content: View>: View {
     let title: String
-    /// Brings the settings of this card back to their defaults. `nil` hides the button.
     var onReset: (() -> Void)?
     @ViewBuilder let content: Content
     @Environment(\.panelTheme) private var theme
@@ -41,7 +39,6 @@ struct SettingsCard<Content: View>: View {
 }
 
 extension PetSettings {
-    /// The reset action of a card, or `nil` when there is nothing to reset.
     func resetAction(for section: SettingsSection) -> (() -> Void)? {
         isDefault(section) ? nil : { self.reset(section) }
     }
@@ -63,7 +60,6 @@ struct SettingToggle: View {
     }
 }
 
-/// A slider with its current value written on the right.
 struct SettingSlider: View {
     let title: String
     @Binding var value: Double
@@ -86,13 +82,12 @@ struct SettingSlider: View {
         }
     }
 
-    /// Rounds to `step` here, because a stepped Slider draws a tick mark for every value.
+    // Rounds to `step` here, because a stepped Slider draws a tick mark for every value.
     private var steppedValue: Binding<Double> {
         Binding(get: { value }, set: { value = ($0 / step).rounded() * step })
     }
 }
 
-/// How numbers are written next to the sliders.
 enum ValueFormat {
     static func multiplier(_ value: Double) -> String { String(format: "%.1f×", value) }
     static func seconds(_ value: Double) -> String {

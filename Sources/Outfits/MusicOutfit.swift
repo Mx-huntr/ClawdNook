@@ -28,7 +28,6 @@ private enum MusicDrawing {
         canvas.rect(x + 32, top + 3, 1, 10, cushionShade)
     }
 
-    /// Two moves per second, swinging from one side to the other.
     static func dance(_ activity: Activity) {
         let beatClock = activity.time * 2
         let beat = Int(beatClock)

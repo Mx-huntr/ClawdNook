@@ -7,7 +7,6 @@ enum PanelTab: String, CaseIterable, Identifiable {
     var title: String { rawValue.capitalized }
 }
 
-/// The whole control panel: current style on top, then the tabs.
 struct ControlPanelView: View {
     static let size = CGSize(width: 380, height: 590)
 

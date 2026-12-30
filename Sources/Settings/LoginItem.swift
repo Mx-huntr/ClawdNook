@@ -1,6 +1,5 @@
 import ServiceManagement
 
-/// Opens the app when the user logs in to the Mac.
 final class LoginItem: ObservableObject {
     @Published private(set) var isEnabled = SMAppService.mainApp.status == .enabled
     @Published private(set) var errorMessage: String?
@@ -22,7 +21,6 @@ final class LoginItem: ObservableObject {
         }
     }
 
-    /// The user can also change this in System Settings.
     func refresh() {
         isEnabled = SMAppService.mainApp.status == .enabled
         if isEnabled { errorMessage = nil }

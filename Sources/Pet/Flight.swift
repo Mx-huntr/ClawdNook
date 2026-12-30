@@ -1,7 +1,5 @@
 import Foundation
 
-/// One parachute descent. The random values make every trajectory different.
-/// Speeds are in canvas pixels per second.
 struct Flight {
     private var drift = Double.random(in: 5...26) * (Bool.random() ? 1 : -1)
     private let fallSpeed = Double.random(in: 32...54)
@@ -24,7 +22,6 @@ struct Flight {
         fallSpeed * (1 + 0.25 * sin(time * swingRate * 2 + swingStart))
     }
 
-    /// Turns around at the edge of the screen. `direction` is the blocked side: -1 or 1.
     mutating func bounce(offEdge direction: Double) {
         drift = -direction * abs(drift)
     }

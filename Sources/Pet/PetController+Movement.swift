@@ -1,13 +1,11 @@
 import Foundation
 
-/// A jump between two points.
 struct Hop {
     let start: NSPoint
     let end: NSPoint
     let duration = 0.55
 }
 
-/// Resting, walking and hopping. The falls are in `PetController+Falling.swift`.
 extension PetController {
     func move(elapsed: Double) {
         switch mode {
@@ -21,15 +19,12 @@ extension PetController {
         }
     }
 
-    // MARK: Resting
-
     private func rest() {
         guard !isMouseDown else { return }
         if !isFloating { followGround() }
         if secondsUntilNextMove <= 0 { chooseNextMove() }
     }
 
-    /// The Dock can be resized or hidden while he stands on it.
     func followGround() {
         position.x = clampedX(position.x)
         position.y = groundHeight(at: centerX, onTopOfDock: isOnTopOfDock)
@@ -46,8 +41,6 @@ extension PetController {
             startWalk()
         }
     }
-
-    // MARK: Walking
 
     private func startWalk() {
         let range: ClosedRange<Double> = settings.outfit.glide != nil ? 200...600 : 80...380
@@ -81,7 +74,6 @@ extension PetController {
         if hasArrived { enter(.resting) }
     }
 
-    /// Gliding outfits speed up and slow down gently. Walkers always keep the same pace.
     private var glideFactor: Double {
         guard settings.outfit.glide != nil else { return 1 }
         let start = 0.3 + modeTime * 1.2
@@ -89,9 +81,6 @@ extension PetController {
         return min(1, start, end)
     }
 
-    // MARK: Hopping
-
-    /// Starts a jump when the next steps would cross an edge of the Dock. Returns false when there is nothing to cross.
     private func startHopAtDockEdge() -> Bool {
         let direction: Double = facesLeft ? -1 : 1
         let isOverDock = self.isOverDock(centerX)

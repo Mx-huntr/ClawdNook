@@ -5,7 +5,6 @@ extension Outfit {
 }
 
 private enum ClawdDrawing {
-    /// Breathes, waves, jumps twice, then looks around.
     static func idle(_ activity: Activity) {
         let time = activity.time
         let cycle = wrap(time, 12)

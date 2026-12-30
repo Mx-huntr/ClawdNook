@@ -1,6 +1,5 @@
 import AppKit
 
-/// Creates the parts of the app and connects them.
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settings = PetSettings()
     private let loginItem = LoginItem()
@@ -26,7 +25,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !wasOpenedAtLogin { panel.show() }
     }
 
-    /// Called when the app is opened again while it is already running.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
         panel.show()
         return false
@@ -47,7 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = item
     }
 
-    /// At login Clawd appears alone, without the control panel.
+    // At login Clawd appears alone, without the control panel.
     private var wasOpenedAtLogin: Bool {
         guard let event = NSAppleEventManager.shared().currentAppleEvent,
               event.eventID == AEEventID(kAEOpenApplication) else { return false }

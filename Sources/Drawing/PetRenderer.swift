@@ -1,12 +1,10 @@
 import Foundation
 
-/// Draws one complete image of Clawd for what he is currently doing.
 struct PetRenderer {
     let canvas: PixelCanvas
     let outfit: Outfit
     let time: Double
     var reactions = BodyReactions()
-    /// Sideways speed during a parachute descent, in canvas pixels per second.
     var wind: Double = 0
 
     private var body: BodyRenderer {
@@ -56,7 +54,6 @@ struct PetRenderer {
         body.draw(pose)
     }
 
-    /// Wriggling while the mouse holds him.
     private func drawHeld() {
         let wriggle = sin(time * 14) * 2
         var pose = Pose()

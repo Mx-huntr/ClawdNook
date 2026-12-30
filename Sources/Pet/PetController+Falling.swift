@@ -1,10 +1,6 @@
 import Foundation
 
-/// Coming down from the sky, gently or not.
 extension PetController {
-    // MARK: With a parachute
-
-    /// Jumps from a random place at the top of the screen.
     func jumpWithParachute() {
         let area = walkableArea
         let lastX = max(area.minX, area.maxX - windowSize.width)
@@ -44,9 +40,6 @@ extension PetController {
         isOnTopOfDock = isOverDock(centerX)
     }
 
-    // MARK: Without a parachute
-
-    /// The canopy loses its air and stops holding him.
     func popParachute() {
         enter(.plummeting)
     }

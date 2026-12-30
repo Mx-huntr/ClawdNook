@@ -1,6 +1,5 @@
 import Foundation
 
-/// Where Clawd settles when nobody is holding him.
 enum Home: String, CaseIterable, Identifiable {
     case dock, onTopOfDock = "above", anywhere = "free"
 
@@ -12,11 +11,9 @@ enum Home: String, CaseIterable, Identifiable {
         case .anywhere: return "Wherever I drop him"
         }
     }
-    /// Whether he falls back down when released in the air.
     var hasGravity: Bool { self != .anywhere }
 }
 
-/// The two looks of the control panel.
 enum Appearance: String, CaseIterable, Identifiable {
     case light, dark
 
@@ -24,7 +21,6 @@ enum Appearance: String, CaseIterable, Identifiable {
     var title: String { rawValue.capitalized }
 }
 
-/// Every preference of the app. Each change is saved immediately.
 final class PetSettings: ObservableObject {
     private let store: UserDefaults
 
@@ -49,10 +45,8 @@ final class PetSettings: ObservableObject {
     @Published var logoID: String { didSet { store.set(logoID, forKey: Key.logoID) } }
     @Published var appearance: Appearance { didSet { store.set(appearance.rawValue, forKey: Key.appearance) } }
 
-    /// Not saved: Clawd always comes back when the app starts.
     @Published var isPetVisible = true
 
-    /// The last place he was dropped, used with `Home.anywhere`.
     var dropPosition: CGPoint? {
         get { store.string(forKey: Key.dropPosition).map { NSPointFromString($0) } }
         set { store.set(newValue.map { NSStringFromPoint($0) }, forKey: Key.dropPosition) }
@@ -81,7 +75,7 @@ final class PetSettings: ObservableObject {
         appearance = Appearance(rawValue: store.string(forKey: Key.appearance) ?? "") ?? Self.systemAppearance
     }
 
-    /// Picking a style by hand means keeping it, so the automatic change stops.
+    // Picking a style by hand means keeping it, so the automatic change stops.
     func chooseOutfit(_ outfit: Outfit) {
         changesOutfit = false
         outfitID = outfit.id
@@ -90,8 +84,6 @@ final class PetSettings: ObservableObject {
     private static var systemAppearance: Appearance {
         UserDefaults.standard.string(forKey: "AppleInterfaceStyle") == "Dark" ? .dark : .light
     }
-
-    // MARK: Storage
 
     private enum Key {
         static let outfitID = "outfit"

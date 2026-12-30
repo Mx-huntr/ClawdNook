@@ -1,4 +1,3 @@
-/// Logos where Clawd lives on a screen.
 extension AppLogo {
     static let onTheDock = AppLogo(id: "onTheDock", name: "On the Dock", x: 17, y: 30, side: 54) { canvas in
         canvas.bands(from: 30, [(9, 0x3B2A6B), (8, 0x5B3585), (8, 0x8E4391), (8, 0xC95C8D), (8, 0xF08A7E), (13, 0xF9B27C)])
@@ -18,7 +17,6 @@ extension AppLogo {
         }
     }
 
-    /// Clawd holds on to the menu bar.
     static let hanging = AppLogo(id: "hanging", name: "Hanging", x: 13, y: 16, side: 62) { canvas in
         canvas.bands(from: 0, [(40, 0x4FB3E8), (16, 0x6FC4EE), (28, 0x93D5F3)])
         canvas.cloud(15, 58)

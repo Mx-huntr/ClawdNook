@@ -1,8 +1,6 @@
 import AppKit
 
-/// Ready-made pictures of Clawd for the interface.
 enum PetImages {
-    /// Clawd in an outfit, without the empty space above him.
     static func preview(of outfit: Outfit, time: Double) -> CGImage {
         let canvas = PixelCanvas()
         let mode: PetMode = outfit.glide != nil ? .walking : .resting

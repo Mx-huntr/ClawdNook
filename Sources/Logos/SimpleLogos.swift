@@ -1,4 +1,3 @@
-/// Logos with few details, easy to recognize even when tiny.
 extension AppLogo {
     static let closeUp = AppLogo(id: "closeUp", name: "Close-up", x: 30, y: 30, side: 28) { canvas in
         canvas.fill(Palette.body)
@@ -27,7 +26,6 @@ extension AppLogo {
         canvas.grippingHands([27, 55], y: 63)
     }
 
-    /// The arch is the "n" of Nook.
     static let letterN = AppLogo(id: "letterN", name: "Letter N", x: 14, y: 24, side: 60) { canvas in
         let background: UInt32 = 0x24504E
         canvas.fill(background)

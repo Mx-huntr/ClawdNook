@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Where Clawd lives and how he moves.
 struct BehaviorTab: View {
     @ObservedObject var settings: PetSettings
 

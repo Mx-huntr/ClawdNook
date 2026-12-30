@@ -1,7 +1,6 @@
 import Foundation
 
 extension Outfit {
-    /// Instead of walking, this one jumps again from the top of the screen.
     static let parachute = Outfit(
         id: "parachute", name: "Parachute",
         drawWorn: ParachuteDrawing.pilotCap,

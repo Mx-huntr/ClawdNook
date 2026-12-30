@@ -12,6 +12,7 @@ APP="$APP_NAME.app"
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
+# TODO: universal binary, this only builds for the current Mac (arm64 or Intel)
 echo "Compiling…"
 swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos13.0" Sources/**/*.swift -o "$WORK/$APP_NAME"
 

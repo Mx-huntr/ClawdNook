@@ -4,7 +4,6 @@ extension Outfit {
     static let breakTime = Outfit(id: "break", name: "Break", drawActivity: BreakDrawing.drinkAndType)
 }
 
-/// Coffee in one hand, laptop under the other.
 private enum BreakDrawing {
     static func drinkAndType(_ activity: Activity) {
         let time = activity.time

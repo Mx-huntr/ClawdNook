@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Colors of the control panel, in light and dark.
 struct PanelTheme {
     let background: Color
     let card: Color

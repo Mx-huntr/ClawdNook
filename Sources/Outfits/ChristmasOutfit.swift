@@ -26,18 +26,14 @@ private enum ChristmasDrawing {
         canvas.rect(x - 3, top + 1, 33, 1, 0xD5CCC4)
     }
 
-    // MARK: Gifts
-
     private enum Gift: CaseIterable { case star, snowball, candyCane }
 
     private static let secondsPerGift = 7.0
     private static let openingTime = 3.0
     private static let closingTime = 6.4
     private static let giftX = 66.0
-    /// When the snowball lands on his face.
     private static let impactTime = 3.9
 
-    /// A gift shakes, then opens. The surprise is different each time.
     static func openGift(_ activity: Activity) {
         let gift = Gift.allCases[Int(activity.time / secondsPerGift) % Gift.allCases.count]
         let cycle = wrap(activity.time, secondsPerGift)
@@ -66,14 +62,10 @@ private enum ChristmasDrawing {
         return pose
     }
 
-    /// 0 = closed, 1 = lid at its highest point.
     private static func opening(_ cycle: Double) -> Double {
         arc(progress(cycle, from: openingTime, to: closingTime))
     }
 
-    // MARK: Snowball
-
-    /// The ball flies out of the box and straight into his face. Then he shakes the snow off.
     private static func drawSnowballSurprise(_ activity: Activity, cycle: Double) {
         let canvas = activity.canvas
         let hasBeenHit = cycle > impactTime
@@ -123,8 +115,6 @@ private enum ChristmasDrawing {
         canvas.rect(x - 3, y + 3, 2, 3, 0xDCEEFC)
         canvas.rect(x + 3, y + 2, 2, 2, 0xDCEEFC)
     }
-
-    // MARK: Box
 
     private static func drawSurprise(_ canvas: PixelCanvas, _ gift: Gift, opening: Double) {
         let y = PixelCanvas.ground - 16 - opening * 16

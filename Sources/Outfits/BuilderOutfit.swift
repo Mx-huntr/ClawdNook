@@ -28,7 +28,6 @@ private enum BuilderDrawing {
         canvas.rect(x - 2, top, 35, 1, yellowShade)
     }
 
-    /// Two panels with a reflective stripe, open in the middle.
     private static func drawVest(_ canvas: PixelCanvas, x: Double, y: Double) {
         for panelX in [x, x + 18] {
             canvas.rect(panelX, y, 10, 7, 0xC9E23C)
@@ -36,14 +35,11 @@ private enum BuilderDrawing {
         }
     }
 
-    // MARK: Hammering
-
     private static let hitCount = 3
     private static let secondsPerHit = 0.75
     private static let nailX = 77.0
     private static let woodTop = PixelCanvas.ground - 13
 
-    /// Three hits push the nail in, then he is proud of his work.
     static func hammerNail(_ activity: Activity) {
         let canvas = activity.canvas
         let cycle = wrap(activity.time, 5)
@@ -97,7 +93,6 @@ private enum BuilderDrawing {
         canvas.rect(nailX, top + 1, 2, max(0, woodTop - top - 1), 0x8E95A6)
     }
 
-    /// The handle turns around the hand: horizontal when it hits, almost vertical when raised.
     private static func drawHammer(_ canvas: PixelCanvas, hand: (x: Double, y: Double), raise: Double) {
         let angle = -raise * 1.4
         let direction = (x: cos(angle), y: sin(angle))

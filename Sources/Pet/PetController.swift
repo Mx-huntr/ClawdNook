@@ -1,13 +1,6 @@
 import AppKit
 import Combine
 
-/// Brings Clawd to life: owns his state and updates it 30 times per second.
-///
-/// The logic is split by topic:
-/// - `PetController+Movement.swift`: resting, walking, hopping
-/// - `PetController+Falling.swift`: parachute, crash
-/// - `PetController+Surroundings.swift`: screen edges, ground and Dock
-/// - `PetController+Mouse.swift`: clicks and dragging
 final class PetController {
     let settings: PetSettings
     let window = PetWindow()
@@ -15,20 +8,17 @@ final class PetController {
 
     // What he is doing
     var mode = PetMode.falling
-    /// Seconds since the current mode started.
     var modeTime = 0.0
-    /// Same as `modeTime`, but follows the animation speed setting.
     var animationTime = 0.0
     var secondsUntilNextMove = 0.0
     var secondsWithOutfit = 0.0
 
     // Where he is
-    /// Bottom left corner of the window, in screen points.
+    // Bottom left corner of the window, in screen points.
     var position = NSPoint.zero
-    /// Size of one canvas pixel, in screen points.
+    // Size of one canvas pixel, in screen points.
     var scale = 1.5
     var facesLeft = false
-    /// True when the user left him in the air with `Home.anywhere`.
     var isFloating = false
     var isOnTopOfDock = false
     var dockFrame: NSRect?
@@ -78,8 +68,6 @@ final class PetController {
         }
     }
 
-    // MARK: Settings
-
     private func observeSettings() {
         observe(settings.$outfitID.removeDuplicates().dropFirst()) { $0.outfitChanged() }
         observe(settings.$home.removeDuplicates().dropFirst()) { $0.homeChanged() }
@@ -89,7 +77,7 @@ final class PetController {
         observe(settings.$home.combineLatest(settings.$staysOnTop)) { $0.updateWindowLevel() }
     }
 
-    /// Published values are sent just before they change, so the action waits for the next run loop turn.
+    // Published values are sent just before they change, so the action waits for the next run loop turn.
     private func observe<P: Publisher>(_ publisher: P, action: @escaping (PetController) -> Void) where P.Failure == Never {
         publisher
             .receive(on: DispatchQueue.main)
@@ -117,12 +105,10 @@ final class PetController {
         settle()
     }
 
-    /// A shorter rest applies right away, not only after the current one.
     private func restDurationChanged() {
         secondsUntilNextMove = min(secondsUntilNextMove, settings.restDuration)
     }
 
-    /// Brings him back when the screen he was on is unplugged or gets smaller.
     private func screensChanged() {
         dockFrame = DockLocator.currentFrame()
         guard mode != .held, !isOnAScreen else { return }
@@ -142,8 +128,6 @@ final class PetController {
         window.setStaysOnTop(settings.home.hasGravity || settings.staysOnTop)
         updateVisibility()
     }
-
-    // MARK: Updates
 
     func enter(_ newMode: PetMode) {
         mode = newMode

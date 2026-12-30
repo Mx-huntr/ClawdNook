@@ -41,7 +41,6 @@ private enum ExplorerDrawing {
         canvas.sprite(star, x + 2, y + 7, Palette.cream)
     }
 
-    /// Studies the map for 5 seconds, then finds the way.
     static func readMap(_ activity: Activity) {
         let canvas = activity.canvas
         let time = activity.time
@@ -73,7 +72,6 @@ private enum ExplorerDrawing {
         canvas.rect(body.x - 1, body.top + 16, 7, 2, leather)
     }
 
-    /// The map is folded in the middle, so both halves slant in opposite directions.
     private static func drawMap(_ canvas: PixelCanvas, x: Double, y: Double) {
         let forest: UInt32 = 0xAEB987
         for column in 0..<20 {

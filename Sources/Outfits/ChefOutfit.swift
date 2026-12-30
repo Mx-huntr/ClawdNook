@@ -51,7 +51,6 @@ private enum ChefDrawing {
         drawSparks(canvas, x: panX + 4, y: panY - 4, time: activity.time)
     }
 
-    /// Lowers the pan to gain momentum, then throws it up.
     private static func panHandHeight(_ cycle: Double) -> Double {
         switch cycle {
         case 0.7..<1: return 3

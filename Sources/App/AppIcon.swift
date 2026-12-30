@@ -1,7 +1,6 @@
 import AppKit
 import Combine
 
-/// Shows the chosen logo in the Dock and in the Finder.
 final class AppIcon {
     private let settings: PetSettings
     private var subscription: AnyCancellable?
@@ -26,7 +25,6 @@ final class AppIcon {
         NSApp.applicationIconImage = image(of: logo)
     }
 
-    /// The Finder keeps this icon even when the app is closed. `nil` brings back the built-in one.
     private func showInFinder(_ logo: AppLogo) {
         let isStandard = logo.id == AppLogo.standard.id
         NSWorkspace.shared.setIcon(isStandard ? nil : image(of: logo), forFile: Bundle.main.bundlePath)
@@ -36,7 +34,7 @@ final class AppIcon {
         NSImage(cgImage: LogoRenderer.picture(of: logo), size: NSSize(width: 512, height: 512))
     }
 
-    /// macOS stores a custom icon in a hidden file named "Icon" plus a carriage return.
+    // macOS stores a custom icon in a hidden file named "Icon" plus a carriage return.
     private var hasCustomFinderIcon: Bool {
         FileManager.default.fileExists(atPath: Bundle.main.bundlePath + "/Icon\r")
     }

@@ -1,21 +1,15 @@
 import Foundation
 
-/// Draws what happens after a click on the parachute: the fall, then the crash.
 struct CrashRenderer {
     let canvas: PixelCanvas
     let body: BodyRenderer
     let hidesEyes: Bool
-    /// Seconds since the parachute was popped, or since he hit the ground.
     let time: Double
 
-    /// How long he stays on the ground before he goes on with his life.
     static let duration = 3.4
     private static let standUpTime = 2.4
     private static let flatness = 8.0
 
-    // MARK: Fall
-
-    /// He waves his arms and legs under an empty canopy.
     func drawFall() {
         let panic = sin(time * 26)
         var pose = Pose()
@@ -30,9 +24,6 @@ struct CrashRenderer {
         canvas.burst(44, 14, amount: progress(time, from: 0, to: 0.5), radius: 26, count: 14, colors: Palette.snow)
     }
 
-    // MARK: Crash
-
-    /// Flat on the ground and seeing stars, then he shakes it off.
     func drawCrash() {
         let standing = smooth(progress(time, from: Self.standUpTime, to: Self.standUpTime + 0.4))
         let isStandingUp = time > Self.standUpTime
@@ -76,7 +67,6 @@ struct CrashRenderer {
         }
     }
 
-    /// The empty canopy arrives after him, lands on his head, and slides off when he gets up.
     private func drawFallingCloth(head: BodyAnchor) {
         let landing = progress(time, from: 0, to: 0.8)
         let sliding = progress(time, from: Self.standUpTime, to: Self.standUpTime + 0.6)

@@ -1,4 +1,3 @@
-/// The original value of every setting. Change them here.
 enum Default {
     static let home = Home.dock
 
@@ -18,8 +17,6 @@ enum Default {
     static let staysOnTop = true
 }
 
-/// Groups of settings that can go back to their default values together.
-/// The current style, the logo and the light or dark look are never reset.
 enum SettingsSection: CaseIterable {
     case home, walking, parachute, styleChanges, display
 }
@@ -77,7 +74,7 @@ extension PetSettings {
         SettingsSection.allCases.allSatisfy(isDefault)
     }
 
-    /// Sliders produce values like 0.30000000000000004, so numbers are compared with a small tolerance.
+    // Sliders produce values like 0.30000000000000004, so numbers are compared with a small tolerance.
     private func isSame(_ value: Double, _ defaultValue: Double) -> Bool {
         abs(value - defaultValue) < 0.001
     }

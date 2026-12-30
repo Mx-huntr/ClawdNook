@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The grid of all logos. A click changes the icon of the app.
 struct LogoTab: View {
     @ObservedObject var settings: PetSettings
     @Environment(\.panelTheme) private var theme

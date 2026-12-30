@@ -1,6 +1,5 @@
 import AppKit
 
-/// Clicks, dragging and looking at the mouse.
 extension PetController {
     func connectMouse() {
         window.petView.onMouseDown = { [weak self] in self?.mouseDown() }
@@ -56,7 +55,6 @@ extension PetController {
         if settings.home == .anywhere { settings.dropPosition = position }
     }
 
-    /// Only Clawd's own pixels catch the mouse. Clicks around him go to the windows behind.
     func updateMouseTransparency() {
         guard !isMouseDown else { return }
         let shouldIgnoreMouse = !isMouseOverBody
@@ -72,12 +70,10 @@ extension PetController {
         }
     }
 
-    /// Everything above the ropes belongs to the canopy.
     private var isMouseOverParachute: Bool {
         mouseOnCanvas.line <= ParachuteRenderer.lowestLine
     }
 
-    /// The canvas pixel under the mouse.
     private var mouseOnCanvas: (column: Int, line: Int) {
         let mouse = NSEvent.mouseLocation
         let frame = window.frame
@@ -86,7 +82,6 @@ extension PetController {
         return (facesLeft ? PixelCanvas.width - 1 - column : column, line)
     }
 
-    /// -1, 0 or 1 depending on which side of Clawd the mouse is. The drawing is mirrored when he faces left.
     var mouseGaze: Double {
         guard settings.eyesFollowMouse else { return 0 }
         let distance = NSEvent.mouseLocation.x - centerX

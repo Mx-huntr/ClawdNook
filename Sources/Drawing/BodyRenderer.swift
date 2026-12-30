@@ -1,7 +1,6 @@
 import Foundation
 import QuartzCore
 
-/// Draws Clawd's body: legs, torso, eyes and arms, plus what the outfit adds to it.
 struct BodyRenderer {
     let canvas: PixelCanvas
     let outfit: Outfit
@@ -36,7 +35,6 @@ struct BodyRenderer {
         return anchor
     }
 
-    /// A hop when clicked, and a soft squash after landing.
     private func addReactions(to pose: Pose) -> Pose {
         var pose = pose
         if let seconds = reactions.secondsSinceClick, seconds < 1 {
@@ -49,8 +47,6 @@ struct BodyRenderer {
         return pose
     }
 
-    // MARK: Torso
-
     private func drawTorso(x: Double, top: Double, height: Double) {
         // The shaded left side gives the body its thickness.
         canvas.rect(x - 1, top, 1, height, Palette.bodyShade)
@@ -61,8 +57,6 @@ struct BodyRenderer {
         canvas.rect(x + Self.bodyWidth - 1, top + 1, 1, height - 1, Palette.body)
         canvas.rect(x, top + height - 1, Self.bodyWidth, 1, Palette.bodyShade)
     }
-
-    // MARK: Legs
 
     private func drawLegs(_ pose: Pose, x: Double, bodyBottom: Double) {
         let raisesBackLeg = pose.backLegRaise > 0.05
@@ -119,9 +113,6 @@ struct BodyRenderer {
         canvas.dot(footX - 4, footY + 4, blade)
     }
 
-    // MARK: Arms
-
-    /// Draws a thick arm and returns the top left corner of the hand.
     private func drawArm(shoulder: (Double, Double), hand: (x: Double, y: Double)) -> (x: Double, y: Double) {
         let steps = max(1, Int(max(abs(hand.x), abs(hand.y)) / 2))
         let positions = (0...steps).map { step -> (x: Double, y: Double) in
@@ -136,8 +127,6 @@ struct BodyRenderer {
         }
         return ((shoulder.0 + hand.x).rounded(), (shoulder.1 + hand.y).rounded())
     }
-
-    // MARK: Eyes
 
     private func drawEyes(_ pose: Pose, x: Double, top: Double) {
         let gaze = (pose.gaze ?? reactions.mouseGaze) * 1.5

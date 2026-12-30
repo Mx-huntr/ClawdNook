@@ -1,6 +1,5 @@
 import AppKit
 
-/// The transparent window that contains only Clawd.
 final class PetWindow: NSPanel {
     let petView = PetView()
 
@@ -16,19 +15,17 @@ final class PetWindow: NSPanel {
         contentView = petView
     }
 
-    /// By default macOS pushes windows below the menu bar. Clawd must be able to go up there.
+    // By default macOS pushes windows below the menu bar. Clawd must be able to go up there.
     override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect {
         frameRect
     }
 
-    /// In front of the Dock, or behind every other window when `staysOnTop` is false.
     func setStaysOnTop(_ staysOnTop: Bool) {
         let reference: CGWindowLevelKey = staysOnTop ? .dockWindow : .desktopIconWindow
         level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(reference)) + 1)
     }
 }
 
-/// Shows the current image and forwards mouse events.
 final class PetView: NSView {
     var onMouseDown: () -> Void = {}
     var onMouseDragged: () -> Void = {}

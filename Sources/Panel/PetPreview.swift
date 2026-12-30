@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// A pixel-perfect picture of an outfit. Moves only when `isAnimated` is true.
 struct PetPreview: View {
     let outfit: Outfit
     var isAnimated = false

@@ -42,7 +42,6 @@ private enum GymDrawing {
         }
     }
 
-    /// Lifts for 9 seconds, then shows off for 5.
     static func liftWeights(_ activity: Activity) {
         let canvas = activity.canvas
         let time = activity.time

@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// A card with a picture and a name, used to pick a style or a logo.
 struct PictureButton<Picture: View>: View {
     let title: String
     let isSelected: Bool

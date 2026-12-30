@@ -32,8 +32,6 @@ private enum SkaterDrawing {
         }
     }
 
-    // MARK: Stopping
-
     static func brakeAndSpin(_ activity: Activity) {
         let time = activity.time
         let isSpinning = time > 0.5 && time < 2.6
@@ -55,7 +53,6 @@ private enum SkaterDrawing {
                               radius: 24, count: 18, colors: Palette.snow)
     }
 
-    /// The face slides around the body to suggest the rotation, and disappears when he turns his back.
     private static func spinPose(_ time: Double) -> Pose {
         let quarterTurn = frame(time, rate: 14) % 4
         var pose = Pose()
@@ -74,11 +71,8 @@ private enum SkaterDrawing {
         }
     }
 
-    // MARK: Gliding
-
     private enum Figure { case legRaised, crouched, jump }
 
-    /// Changes figure every 1.8 seconds while he moves across the screen.
     static func glide(_ activity: Activity) {
         let figureDuration = 1.8
         let figures: [Figure] = [.legRaised, .crouched, .legRaised, .jump]
@@ -123,7 +117,6 @@ private enum SkaterDrawing {
 
     private static let skateX = 48.0
 
-    /// Snow thrown backwards by the skate.
     private static func drawSpray(_ canvas: PixelCanvas, particles: Range<Int>, height: Double, time: Double) {
         for index in particles {
             let life = wrap(time * (1.7 + pseudoRandom(index, 3)) + pseudoRandom(index, 4), 1)

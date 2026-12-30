@@ -28,7 +28,6 @@ private enum RainDrawing {
         drawUmbrella(canvas, x: umbrellaX, y: umbrellaY, hand: body.rightHand)
     }
 
-    /// Drops are skipped under the umbrella, so Clawd stays dry.
     private static func drawRain(_ canvas: PixelCanvas, umbrellaX: Double, umbrellaY: Double, time: Double) {
         for index in 0..<26 {
             let x = pseudoRandom(index, 1) * 88

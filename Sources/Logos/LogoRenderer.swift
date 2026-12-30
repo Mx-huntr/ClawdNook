@@ -1,17 +1,14 @@
 import CoreGraphics
 
-/// Turns a logo into a picture shaped like a macOS app icon.
 enum LogoRenderer {
     private static let fullSize = 1024
 
-    /// Margin and corner radius of macOS icons, as parts of the full size.
     private static let margin = 107.0 / 1024
     private static let cornerRadius = 182.0 / 1024
 
     private static let thumbnailSize = 256
     private static var savedThumbnails: [String: CGImage] = [:]
 
-    /// A small picture for the panel. It is kept, so the panel does not draw it again.
     static func thumbnail(of logo: AppLogo) -> CGImage {
         if let thumbnail = savedThumbnails[logo.id] { return thumbnail }
         let thumbnail = picture(of: logo, size: thumbnailSize)

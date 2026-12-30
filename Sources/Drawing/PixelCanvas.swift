@@ -1,16 +1,12 @@
 import CoreGraphics
 import Foundation
 
-/// The transparent pixel grid Clawd is drawn on. (0, 0) is the top left corner.
-///
-/// All drawing methods take their arguments in the same order: position, size, color, opacity.
 final class PixelCanvas {
     static let width = 88
     static let height = 84
-    /// Clawd's feet rest on the bottom edge of the canvas.
+    // Clawd's feet rest on the bottom edge of the canvas.
     static let ground = Double(height)
 
-    /// One premultiplied RGBA value per pixel.
     private var pixels = [UInt32](repeating: 0, count: width * height)
 
     func clear() {
@@ -27,9 +23,6 @@ final class PixelCanvas {
         x >= 0 && y >= 0 && x < Self.width && y < Self.height
     }
 
-    // MARK: Shapes
-
-    /// Blends one pixel over what is already there.
     private func blend(_ x: Int, _ y: Int, _ color: UInt32, _ opacity: Double) {
         guard contains(x, y), opacity > 0 else { return }
         let index = y * Self.width + x
@@ -90,14 +83,12 @@ final class PixelCanvas {
         }
     }
 
-    /// Draws a stepped shape, one pixel line at a time. Each row is (offset from `x`, width).
     func rows(_ x: Double, _ y: Double, _ rows: [(Double, Double)], _ color: UInt32) {
         for (line, row) in rows.enumerated() {
             rect(x + row.0, y + Double(line), row.1, 1, color)
         }
     }
 
-    /// Draws a small picture made of text: every "#" becomes a pixel.
     func sprite(_ picture: [String], _ x: Double, _ y: Double, _ color: UInt32, _ opacity: Double = 1) {
         for (line, row) in picture.enumerated() {
             for (column, character) in row.enumerated() where character == "#" {
@@ -106,7 +97,6 @@ final class PixelCanvas {
         }
     }
 
-    /// Particles flying out of a point. `amount` goes from 0 (start) to 1 (gone).
     func burst(_ x: Double, _ y: Double, amount: Double, radius: Double, count: Int, colors: [UInt32]) {
         guard amount > 0, amount < 1 else { return }
         for index in 0..<count {
@@ -118,9 +108,6 @@ final class PixelCanvas {
         }
     }
 
-    // MARK: Export
-
-    /// The finished picture, mirrored when Clawd faces left.
     func makeImage(mirrored: Bool = false) -> CGImage {
         let output = mirrored ? mirroredPixels() : pixels
         let data = output.withUnsafeBytes { Data($0) }

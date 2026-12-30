@@ -1,14 +1,13 @@
 import AppKit
 import SwiftUI
 
-/// Renders pictures without starting the app:
-/// - `--icon <file> [logo]`: the app icon, used by build.sh
-/// - `--strip <file> <outfit> [travel|pop|crash] [start=<seconds>]`: eight images of an outfit's activity,
-///   of how he moves around, or of his fall when the parachute is popped
-/// - `--panel <file> <light|dark> <styles|behavior|logo|general> [changed]`: the control panel,
-///   with "changed" to show the reset buttons
+// Renders pictures without starting the app:
+// - `--icon <file> [logo]`: the app icon, used by build.sh
+// - `--strip <file> <outfit> [travel|pop|crash] [start=<seconds>]`: eight images of an outfit's activity,
+//   of how he moves around, or of his fall when the parachute is popped
+// - `--panel <file> <light|dark> <styles|behavior|logo|general> [changed]`: the control panel,
+//   with "changed" to show the reset buttons
 enum CommandLineTools {
-    /// Returns false when the arguments do not ask for a picture.
     static func run(_ arguments: [String]) -> Bool {
         guard arguments.count >= 3 else { return false }
         let options = Array(arguments.dropFirst(3))
@@ -84,8 +83,6 @@ enum CommandLineTools {
         view.cacheDisplay(in: view.bounds, to: picture)
         save(picture, to: path)
     }
-
-    // MARK: Files
 
     private static func savePicture(width: Int, height: Int, to path: String, draw: (CGContext) -> Void) {
         let context = CGContext(

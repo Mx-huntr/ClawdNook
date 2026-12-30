@@ -1,4 +1,3 @@
-/// Colors used in several drawings, written as 0xRRGGBB.
 enum Palette {
     static let body: UInt32 = 0xF9754F
     static let bodyShade: UInt32 = 0xD4543A

@@ -1,6 +1,5 @@
 import AppKit
 
-/// Builds the menu shown by a right click on Clawd and by the menu bar icon.
 final class PetMenuBuilder: NSObject, NSMenuDelegate {
     private let settings: PetSettings
     private let loginItem: LoginItem
@@ -20,7 +19,6 @@ final class PetMenuBuilder: NSObject, NSMenuDelegate {
         return menu
     }
 
-    /// Refreshes the menu bar menu each time it opens, so the check marks are right.
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
         makeItems().forEach(menu.addItem)
@@ -76,7 +74,6 @@ final class PetMenuBuilder: NSObject, NSMenuDelegate {
     }
 }
 
-/// A menu item that runs a closure.
 private final class ActionMenuItem: NSMenuItem {
     private let onSelect: () -> Void
 

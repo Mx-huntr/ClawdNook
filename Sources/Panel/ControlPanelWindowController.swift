@@ -2,7 +2,6 @@ import AppKit
 import Combine
 import SwiftUI
 
-/// Shows and hides the control panel window.
 final class ControlPanelWindowController: NSObject, NSWindowDelegate {
     private let window: NSWindow
     private let makeContent: () -> NSView
@@ -35,7 +34,6 @@ final class ControlPanelWindowController: NSObject, NSWindowDelegate {
         }
     }
 
-    /// The app gets a Dock icon only while its panel is open.
     func show() {
         if !window.isVisible && !window.isMiniaturized { window.contentView = makeContent() }
         NSApp.setActivationPolicy(.regular)
@@ -43,14 +41,14 @@ final class ControlPanelWindowController: NSObject, NSWindowDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    /// Removing the content stops its animations, so a closed panel costs nothing.
+    // Removing the content stops its animations, so a closed panel costs nothing.
     func windowWillClose(_ notification: Notification) {
         window.contentView = NSView()
         NSApp.setActivationPolicy(.accessory)
     }
 }
 
-/// Lets the panel draw under the transparent title bar instead of adding empty space for it.
+// Lets the panel draw under the transparent title bar instead of adding empty space for it.
 private final class FullHeightHostingView<Content: View>: NSHostingView<Content> {
     override var safeAreaInsets: NSEdgeInsets { NSEdgeInsetsZero }
 }

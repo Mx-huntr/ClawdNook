@@ -43,13 +43,9 @@ private enum AstronautDrawing {
         canvas.rect(x + 27, top - 15, 3, 3, frame(time, rate: 2) % 2 == 0 ? 0xFF5D5D : 0x9C3038)
     }
 
-    // MARK: Low gravity
-
-    /// One jump in low gravity: he goes up and comes down very slowly.
     private struct MoonJump {
         let height: Double
         let duration: Double
-        /// When he leaves the ground and when he touches it again, in seconds.
         let takeOff: Double
         let landing: Double
     }
@@ -61,7 +57,6 @@ private enum AstronautDrawing {
         draw(bigJump, activity, gaze: nil)
     }
 
-    /// Moves around in long, slow bounds instead of walking.
     static func boundAcrossTheMoon(_ activity: Activity) {
         draw(bound, activity, gaze: 1)
     }
@@ -85,13 +80,11 @@ private enum AstronautDrawing {
         drawMoonDust(activity.canvas, amount: secondsSinceLanding / 1.2)
     }
 
-    /// Bends down before the jump, and again to absorb the landing.
     private static func crouch(_ moment: Double, _ jump: MoonJump) -> Double {
         if moment < jump.takeOff { return arc(moment / jump.takeOff) * 5 }
         return arc(progress(moment, from: jump.landing, to: jump.duration)) * 4
     }
 
-    /// Dust rolls away on both sides and hangs in the air, because nothing pulls it down quickly.
     private static func drawMoonDust(_ canvas: PixelCanvas, amount: Double) {
         guard amount < 1 else { return }
         let colors: [UInt32] = [0xDADCE4, 0xB9BDCB, 0x9A9FB0]

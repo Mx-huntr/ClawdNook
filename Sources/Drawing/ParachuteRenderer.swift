@@ -1,20 +1,16 @@
 import Foundation
 
-/// Draws the open parachute above Clawd.
 struct ParachuteRenderer {
     let canvas: PixelCanvas
 
-    /// The canopy stays above this canvas line, and Clawd below it.
     static let lowestLine = 31
 
-    /// `sway` shifts the canopy sideways, in canvas pixels.
     func draw(above body: BodyAnchor, sway: Double) {
         let centerX = Double(PixelCanvas.width) / 2 + sway
         drawRopes(body, centerX: centerX)
         drawCanopy(centerX: centerX)
     }
 
-    /// The popped canopy shrinks into a rag that flaps in the wind. `time` starts at the click.
     func drawDeflating(above body: BodyAnchor, time: Double) {
         let amount = smooth(progress(time, from: 0, to: 0.6))
         let centerX = Double(PixelCanvas.width) / 2 + sin(time * 9) * 3 * amount
@@ -47,7 +43,6 @@ struct ParachuteRenderer {
         canvas.line(from: (centerX + 16, 26), to: (body.x + 25, body.top - 1), color, thickness: 2)
     }
 
-    /// The canopy is built column by column, two pixels at a time to keep chunky steps.
     private func drawCanopy(centerX: Double) {
         for offset in -38...38 {
             let column = Double(offset / 2 * 2)

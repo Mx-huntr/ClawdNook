@@ -1,6 +1,5 @@
 import AppKit
 
-/// The menu bar shown while the control panel is open.
 enum MainMenu {
     static func make() -> NSMenu {
         let menu = NSMenu()
