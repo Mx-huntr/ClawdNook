@@ -1,5 +1,6 @@
 #!/bin/zsh
 # Builds the app. `./build.sh install` also moves it to the Applications folder and opens it.
+# `./build.sh release` makes a zip to share, for both Apple Silicon and Intel Macs.
 # Needs only the Xcode command line tools: xcode-select --install
 set -e
 cd "$(dirname "$0")"
@@ -12,9 +13,17 @@ APP="$APP_NAME.app"
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
-# TODO: universal binary, this only builds for the current Mac (arm64 or Intel)
 echo "Compiling…"
-swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos13.0" Sources/**/*.swift -o "$WORK/$APP_NAME"
+compile() {
+  swiftc -O -swift-version 5 -target "$1-apple-macos13.0" Sources/**/*.swift -o "$2"
+}
+if [[ "$1" == "release" ]]; then
+  compile arm64 "$WORK/arm64"
+  compile x86_64 "$WORK/x86_64"
+  lipo -create "$WORK/arm64" "$WORK/x86_64" -output "$WORK/$APP_NAME"
+else
+  compile "$(uname -m)" "$WORK/$APP_NAME"
+fi
 
 echo "Drawing the icon…"
 "$WORK/$APP_NAME" --icon "$WORK/icon.png"
@@ -57,6 +66,11 @@ if [[ "$1" == "install" ]]; then
   mv "$APP" "$INSTALLED"
   open "$INSTALLED"
   echo "Installed: $INSTALLED"
+elif [[ "$1" == "release" ]]; then
+  rm -f "$APP_NAME.zip"
+  ditto -c -k --keepParent "$APP" "$APP_NAME.zip"
+  rm -rf "$APP"
+  echo "Done: $PWD/$APP_NAME.zip"
 else
   echo "Done: $PWD/$APP"
 fi

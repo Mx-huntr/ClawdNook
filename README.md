@@ -19,15 +19,21 @@ outfits, size, speed, app logo, light/dark theme.
 
 ## Install
 
-You need macOS 13+ and the Xcode command line tools (`xcode-select --install`).
+Download `ClawdNook.zip` from the [latest release](https://github.com/Mx-huntr/ClawdNook/releases/latest),
+unzip it and drag ClawdNook into your Applications folder. It works on Apple Silicon and Intel, macOS 13+.
+
+The first time, macOS will say it can't verify the app because I don't have a paid Apple developer account.
+Go to System Settings > Privacy & Security, scroll down and click "Open Anyway". You only do it once.
+
+## Build it yourself
+
+You need the Xcode command line tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/Mx-huntr/ClawdNook.git
 cd ClawdNook
 ./build.sh install
 ```
-
-It builds the app and puts it in your Applications folder.
 
 To add an outfit, copy one from `Sources/Outfits`, change it and add it to the list in `Outfit.swift`.
 
