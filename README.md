@@ -10,6 +10,10 @@ Clawd living on your Mac desktop. He walks on the Dock, changes outfits and come
 You can drag him around, click him, or right-click for the menu. Open the app again to get the settings:
 outfits, size, speed, app logo, light/dark theme.
 
+[![ClawdNook demo](Demo.webp)](Demo.mp4)
+
+Click it for the full video with sound.
+
 <p>
   <img src="Screenshots/styles.png" width="250" alt="Outfits">
   <img src="Screenshots/logos.png" width="250" alt="App logos">
