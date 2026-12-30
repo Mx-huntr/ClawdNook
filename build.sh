@@ -13,6 +13,12 @@ APP="$APP_NAME.app"
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
+# The macOS 27 command line tools lack the SwiftUI macros, so use the macOS 26 SDK that comes with them.
+SDK26="/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk"
+if [[ -z "$SDKROOT" && "$(xcode-select -p)" == */CommandLineTools && -d "$SDK26" ]]; then
+  export SDKROOT="$SDK26"
+fi
+
 echo "Compiling…"
 compile() {
   swiftc -O -swift-version 5 -target "$1-apple-macos13.0" Sources/**/*.swift -o "$2"
